@@ -172,6 +172,22 @@ def main(
             # Handle single file
             file_list.append((path.name, path))
 
+    # Validate required API keys based on mode
+    if mode == "orchestrated":
+        if not os.getenv("OPENROUTER_API_KEY"):
+            click.echo("Error: OPENROUTER_API_KEY environment variable is required for orchestrated mode.", err=True)
+            click.echo("", err=True)
+            click.echo("Get your key at: https://openrouter.ai/keys", err=True)
+            click.echo("Then set it with: export OPENROUTER_API_KEY='your_key_here'", err=True)
+            sys.exit(1)
+
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        click.echo("Error: ANTHROPIC_API_KEY environment variable is required.", err=True)
+        click.echo("", err=True)
+        click.echo("Get your key at: https://console.anthropic.com/", err=True)
+        click.echo("Then set it with: export ANTHROPIC_API_KEY='your_key_here'", err=True)
+        sys.exit(1)
+
     # Map mode to agent_type
     agent_type = "adk" if mode == "orchestrated" else "claude_code"
 

@@ -23,7 +23,7 @@ def load_prompt(name: str, domain: Optional[str] = None) -> str:
     Raises
     ------
     FileNotFoundError
-        If the prompt file doesn't exist
+        If the prompt file doesn't exist and no fallback is available
     """
     prompts_dir = Path(__file__).parent
 
@@ -33,7 +33,20 @@ def load_prompt(name: str, domain: Optional[str] = None) -> str:
         prompt_path = prompts_dir / "base" / f"{name}.md"
 
     if not prompt_path.exists():
-        raise FileNotFoundError(f"Prompt not found: {prompt_path}")
+        # Provide helpful error message with available prompts
+        available_prompts = []
+        base_dir = prompts_dir / "base"
+        if base_dir.exists():
+            available_prompts = [p.stem for p in base_dir.glob("*.md")]
+
+        error_msg = f"Prompt not found: {prompt_path}"
+        if available_prompts:
+            error_msg += f"\n\nAvailable base prompts: {', '.join(sorted(available_prompts))}"
+
+        if domain:
+            error_msg += f"\n\nNote: You requested domain '{domain}'. Check if the domain directory exists."
+
+        raise FileNotFoundError(error_msg)
 
     return prompt_path.read_text()
 

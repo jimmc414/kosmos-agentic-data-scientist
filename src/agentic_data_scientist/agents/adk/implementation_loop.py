@@ -7,8 +7,8 @@ iterative loop to implement and verify solutions.
 
 import logging
 
+from google.adk.agents.callback_context import CallbackContext
 from google.adk.planners import BuiltInPlanner
-from google.adk.tools.tool_context import CallbackContext
 from google.genai import types
 
 from agentic_data_scientist.agents.adk.event_compression import create_compression_callback
